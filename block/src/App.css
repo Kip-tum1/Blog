@@ -1,4 +1,5 @@
 /* App.css */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,700&family=DM+Mono:wght@300;400&display=swap');
  :root {
       --ink: #1a1208;
       --ink-mid: #3d3220;
@@ -89,4 +90,217 @@ body {
 .btn-ghost:hover { 
   border-color: rgba(250,248,244,.7);
   background: rgba(250,248,244,.08);
+}
+
+
+/* ─── Footer ─────────────────────────────────────────────────── */
+footer {
+  background-color: #0e0c0a;
+  background-image:
+    linear-gradient(to top, rgba(201, 168, 76, 0.06) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%230e0c0a'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff06'/%3E%3C/svg%3E");
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft glow behind the wordmark */
+footer::before {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 120px;
+  background: radial-gradient(ellipse, rgba(201, 168, 76, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ─── Wordmark ───────────────────────────────────────────────── */
+footer h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #c9a84c;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6rem;
+  line-height: 1;
+  animation: fadeUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* ─── Tagline ────────────────────────────────────────────────── */
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.35);
+  margin: 0;
+  animation: fadeUp 0.7s 0.12s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Dot separators styled as gold */
+footer p::before {
+  content: '— ';
+  color: rgba(201, 168, 76, 0.4);
+}
+footer p::after {
+  content: ' —';
+  color: rgba(201, 168, 76, 0.4);
+}
+
+/* ─── Animation ──────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  footer {
+    padding: 2.5rem 1.25rem 2rem;
+  }
+
+  footer h1 {
+    font-size: 1.6rem;
+  }
+
+  footer p {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+}
+* ─── Navbar ─────────────────────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0 2rem;
+  height: 64px;
+  background: rgba(14, 12, 10, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  animation: navDrop 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+ 
+/* Subtle gold glow at the bottom edge */
+nav::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(201, 168, 76, 0.7),
+    transparent
+  );
+  pointer-events: none;
+}
+ 
+/* ─── Links ──────────────────────────────────────────────────── */
+nav a {
+  position: relative;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.5);
+  text-decoration: none;
+  padding: 0.5rem 1.6rem;
+  transition: color 0.35s ease;
+  white-space: nowrap;
+}
+ 
+/* Divider between links */
+nav a + a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 12px;
+  background: rgba(201, 168, 76, 0.2);
+}
+ 
+/* Underline reveal on hover */
+nav a::after {
+  color: #0e0c0a;
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 1px;
+  background: #c9a84c;
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: center;
+}
+ 
+nav a:hover {
+  color: #e8c97a;
+}
+ 
+nav a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+ 
+/* Active / current link */
+nav a:first-child {
+  color: #c9a84c;
+}
+ 
+nav a:first-child::after {
+  transform: translateX(-50%) scaleX(0.7);
+  opacity: 0.5;
+}
+ 
+/* ─── Animation ──────────────────────────────────────────────── */
+@keyframes navDrop {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+nav a {
+  animation: linkFade 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+ 
+nav a:nth-child(1) { animation-delay: 0.1s; }
+nav a:nth-child(2) { animation-delay: 0.2s; }
+nav a:nth-child(3) { animation-delay: 0.3s; }
+ 
+@keyframes linkFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  nav {
+    gap: 0;
+    padding: 0 1rem;
+    justify-content: space-around;
+  }
+ 
+  nav a {
+    padding: 0.5rem 1rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
 }
