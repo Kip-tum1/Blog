@@ -1,0 +1,92 @@
+/* App.css */
+ :root {
+      --ink: #1a1208;
+      --ink-mid: #3d3220;
+      --ink-light: #8a7660;
+      --paper: #faf8f4;
+      --paper-warm: #f4f0e8;
+      --paper-deep: #e8e0d0;
+      --accent: #c84b2f;
+      --accent-light: #e8896a;
+      --gold: #c09030;
+      --gold-light: #e8c060;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --mono: 'DM Mono', monospace;
+      --radius: 4px;
+      --shadow: 0 2px 12px rgba(26,18,8,0.08);
+      --shadow-lg: 0 8px 40px rgba(26,18,8,0.14);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: #fdfaf5;
+  color: #1a1208;
+  line-height: 1.6;
+}
+
+.hero {
+  background: var(--ink);
+  color: white;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden; 
+  }
+.hero h1 {
+  color: white;
+  font-size: clamp(2.5rem, 6vw, 4.5rem); 
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+.hero h1 em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+.hero p {
+  font-size: 1.1rem;
+  color: rgba(250,248,244,.65);
+  max-width: 480px;
+  margin: 0 auto 2rem;
+}
+.hero-cta {
+  display: flex;
+  gap: 12px; 
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: var(--radius);
+  font-family: var(--sans);
+  font-size: 0.925rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s; 
+  border: none;
+  margin-right: 10px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+.btn-primary:hover {
+ background: #a83820;
+}
+.btn-ghost {
+ background: transparent;
+ border: 1.5px solid rgba(250,248,244,.3);
+ color: var(--paper); 
+}
+.btn-ghost:hover { 
+  border-color: rgba(250,248,244,.7);
+  background: rgba(250,248,244,.08);
+}
